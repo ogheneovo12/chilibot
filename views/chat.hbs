@@ -1,0 +1,27 @@
+<div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+        {{#if welcomeMessage}}
+        <div class="message bot-message">
+            <div class="message-content">
+                <p>{{welcomeMessage.text}}</p>
+                {{#if welcomeMessage.options}}
+                <div class="options">
+                    {{#each welcomeMessage.options}}
+                    <button class="option-btn" data-value="{{this.value}}">{{this.text}}</button>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+        </div>
+        {{/if}}
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type your selection..." disabled>
+        <button id="sendButton">Send</button>
+    </div>
+</div>
+
+<script>
+    const paystackPublicKey = '{{paystackKey}}';
+</script>
